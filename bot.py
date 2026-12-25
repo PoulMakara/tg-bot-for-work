@@ -7,6 +7,7 @@ import os
 
 load_dotenv()
 bot_token = os.getenv("bot_token")
+acc_link = os.getenv("acc_link")
 
 if bot_token is None :
     print("Токен не задан или не найден файл .env")
@@ -23,7 +24,7 @@ async def cmd_start(message: types.Message):
             [InlineKeyboardButton(text = "Обо мне 🚧 В разработке", callback_data = "in_dev")],
             [InlineKeyboardButton(text="Мои соцсети 🚧 В разработке", callback_data="in_dev")],
             [InlineKeyboardButton(text="Заказать бота 🚧 В разработке", callback_data="in_dev")],
-            [InlineKeyboardButton(text="Связаться со мной", url="acc_link")]
+            [InlineKeyboardButton(text="Связаться со мной", url=acc_link)]
         ]
     )
     await message.answer("""Привет! Если вы читаете это сообщение,
